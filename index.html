@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Golu 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #ffe6eb, #ffc0cb);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: #ff2f68;
+    }
+
+    .options button, .next-btn {
+      background: linear-gradient(135deg, #ff4d6d, #ff9aa2);
+      border: none;
+      color: white;
+      padding: 14px 26px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    }
+    .options button:hover, .next-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      line-height: 1.7;
+    }
+
+    .cake {
+      font-size: 5rem;
+      margin: 20px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Floating hearts background */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      color: rgba(255, 0, 100, 0.4);
+      font-size: 18px;
+      animation: floatUp 7s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.4); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Decorative album */
+    .album-vertical {
+      max-width: 360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 30px;
+      padding: 12px;
+      background:
+        linear-gradient(135deg, #ff5f7e, #ffd1dc, #ff9aa2);
+      box-shadow:
+        0 12px 30px rgba(0,0,0,0.35),
+        inset 0 0 12px rgba(255,255,255,0.6);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 14px rgba(255,77,109,0.5), inset 0 0 12px rgba(255,255,255,0.6); }
+      100% { box-shadow: 0 0 28px rgba(255,77,109,0.9), inset 0 0 16px rgba(255,255,255,0.8); }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .photo-frame::before {
+      content: "🌸🎀🌸";
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      background: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .photo-frame::after {
+      content: "💖";
+      position: absolute;
+      bottom: -14px;
+      right: -14px;
+      font-size: 28px;
+      background: white;
+      border-radius: 50%;
+      padding: 6px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .scroll-hint {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 15px 0 25px;
+      opacity: 0.85;
+    }
+
+    /* Typing effect */
+    .typing {
+      font-size: 1.15rem;
+      white-space: pre-wrap;
+      border-right: 2px solid #ff4d6d;
+      width: fit-content;
+      margin: 0 auto;
+      animation: blink 0.8s infinite;
+      max-width: 90%;
+    }
+    @keyframes blink {
+      0% { border-color: transparent; }
+      50% { border-color: #ff4d6d; }
+      100% { border-color: transparent; }
+    }
+
+    /* Love letter */
+    .love-letter {
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 600px;
+      margin: 30px auto;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    .final-heart {
+      font-size: 3.2rem;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      margin-top: 25px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Guestbook */
+    .guestbook {
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 25px;
+      max-width: 500px;
+      margin: 30px auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .guestbook textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-size: 1rem;
+      resize: none;
+    }
+    .guestbook button {
+      margin-top: 12px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    /* Countdown */
+    .countdown {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      color: #ff2f68;
+      font-weight: bold;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* 🎀 Extra decoration for FIRST PAGE ONLY */
+    .welcome-card {
+      background: rgba(255,255,255,0.9);
+      padding: 25px;
+      border-radius: 30px;
+      max-width: 450px;
+      margin: 30px auto;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      animation: glow 3s infinite alternate;
+    }
+    .welcome-card p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+    .welcome-icons {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+<div class="confetti" id="confetti"></div>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <div class="welcome-card">
+    <div class="welcome-icons">🎉🎂💖</div>
+    <h1>Hey Golu 💕</h1>
+    <p>
+      Today is not just any day… 🌸<br>
+      It’s a very special one — and someone very special was born. ✨<br><br>
+      Let’s see if you remember the date 😉
+    </p>
+    <div class="options">
+      <button onclick="wrongDate()">10th Feb</button>
+      <button onclick="correctDate()">9th Feb</button>
+    </div>
+    <p class="message" id="dateMessage"></p>
+  </div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>🎉 Happy Birthday Golu 💕 🎉</h1>
+  <div class="cake">🎂🕯️🕯️🕯️</div>
+  <div class="typing" id="typingText"></div>
+  <div class="countdown" id="countdown"></div>
+  <button class="next-btn" onclick="showPage(3)">Tap for Surprise 🎁</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>💝 Our Beautiful Memories 💝</h1>
+  <p class="scroll-hint">Scroll down to see all our memories 🌸</p>
+  <div class="album-vertical">
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=17DLc5mO94glurAUWcUjzEa7vuAvpxVsu&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1zdnhNKkIQC-cPMuU7XHYM_vghnJD1BSE&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1-kOkSt9SXxObovO8wFuYP8Xd4pUZTd6s&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1BwH3QQ5tnnCnZCsclP8IEOV2XGeXVxb6&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1QSlJ3b0_XRpfHZFBpkVj53lnT7cQXCkl&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=17L0wYamEGOn-h71q1khue3loLkb4iQCZ&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1A9puvrgDtWn_d8qfSakASHx3fDYAkygG&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1haaBFMyv2KtIjK-bA5ykyuCtbAa_GFFO&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1zJ0g21WUw7K_A5h2fCFC22YfD-S0cUWG&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1d1Lfp-IwCTmuV_nO6SMtGRpJeKBzQKLM&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1TQ94sD9HkqSwuw2IZ7PwHixI2hMyhqPX&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1d4F1zc9K4JbqwEvaPCJM9P3cOnnWo6dF&sz=w1000"></div>
+    <div class="photo-frame"><img src="https://drive.google.com/thumbnail?id=1lyWcElTnJd16egZIaH1wtw3tKoo62ONa&sz=w1000"></div>
+  </div>
+  <div class="final-heart" onclick="showPage(4)">❤️ Tap the Heart ❤️</div>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+  <h1>💌 A Special Message for Golu 💌</h1>
+  <div class="love-letter">
+    My Golu, ❤️<br><br>
+    From the moment you entered my life, everything became brighter,
+    warmer, and more beautiful. 🌸<br><br>
+    You are not just someone I love — you are someone I choose every single day. 💖<br><br>
+    Your laughter is my favorite sound,
+    your smile is my favorite view,
+    and your heart is my favorite place to belong. ✨<br><br>
+    May your life always be filled with happiness, good health,
+    success, and endless reasons to smile. 🌹<br><br>
+    Always remember — Bholu will always stand beside you,
+    love you deeply, and protect your heart forever. 🤍<br><br>
+    Happy Birthday, my love. 🎉
+  </div>
+  <div class="final-heart" onclick="showPage(5)">💗 Tap again 💗</div>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+  <h1>💍 Just One Question… 💍</h1>
+  <div class="love-letter">
+    Golu, 🌹<br><br>
+    If loving you was a journey, I would choose this path again and again,
+    in every lifetime, without hesitation. ❤️<br><br>
+    You make every day brighter just by being in it. ✨<br><br>
+    Will you always stay with Bholu and keep filling his life with your smile? 💕
+  </div>
+  <button class="next-btn" onclick="showPage(6)">Yes 💖</button>
+  <button class="next-btn" onclick="showPage(6)">Always 💞</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page6">
+  <h1>🎊 Thank You for Saying Yes 🎊</h1>
+  <div class="love-letter">
+    Golu, ❤️<br><br>
+    Having you in my life feels like the best blessing I could ever ask for. 💖<br><br>
+    Every smile of yours, every moment with you, makes my world more beautiful. ✨<br><br>
+    I promise to care, respect, support, protect,
+    and love you endlessly — today and always. 🤍
+  </div>
+
+  <div class="guestbook">
+    <h3>💬 Write something for Bholu 💬</h3>
+    <textarea id="guestMessage" placeholder="Write your message here..."></textarea>
+    <br>
+    <button onclick="saveMessage()">Save 💌</button>
+  </div>
+
+  <div class="final-heart" onclick="showPage(7)">💝 One Last Surprise 💝</div>
+</div>
+
+<!-- Page 7 -->
+<div class="page" id="page7">
+  <h1>✨ A Secret Just for You ✨</h1>
+  <div class="love-letter">
+    My Golu, 💖<br><br>
+    This page was hidden just for you,
+    because you are my secret happiness,
+    my silent prayer, and my loudest joy. 🌸<br><br>
+    No matter where life takes us,
+    remember — Bholu will always be there for you. ❤️
+  </div>
+
+  <div class="love-letter" id="herMessageBox" style="display:none;">
+    <h3>💬 Her Message for You</h3>
+    <p id="herMessageText"></p>
+  </div>
+</div>
+
+<script>
+  function wrongDate() {
+    document.getElementById("dateMessage").innerText =
+      "Oops 😅 You chose the wrong one! Try again, sweetheart 💕";
+  }
+
+  function correctDate() {
+    document.getElementById("dateMessage").innerText =
+      "Yes! 🎉 You are absolutely right — it’s 9th Feb, your birthday Golu 💖";
+    setTimeout(() => {
+      showPage(2);
+      startTyping();
+      startCountdown();
+    }, 2000);
+  }
+
+  function showPage(pageNumber) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + pageNumber).classList.add("active");
+    if (pageNumber >= 3) {
+      launchConfetti();
+    }
+    if (pageNumber === 7) {
+      const savedMsg = localStorage.getItem("goluMessage");
+      if (savedMsg) {
+        document.getElementById("herMessageText").innerText = savedMsg;
+        document.getElementById("herMessageBox").style.display = "block";
+      }
+    }
+  }
+
+  const heartsContainer = document.getElementById("hearts");
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 350);
+
+  /* Typing Effect - Second Page */
+  const typingText = `My dearest Golu, 💖
+
+Today is not just your birthday —
+it is the day the world became more beautiful. ✨
+
+You are my happiness, my peace,
+and my favorite reason to smile every day. 🌸
+
+May your life always be filled with love,
+laughter, success, and good health. 💕
+
+Always remember —
+Bholu loves you more than words can ever express. ❤️`;
+
+  let index = 0;
+  function startTyping() {
+    const el = document.getElementById("typingText");
+    el.textContent = "";
+    index = 0;
+    const interval = setInterval(() => {
+      if (index < typingText.length) {
+        el.textContent += typingText.charAt(index);
+        index++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 40);
+  }
+
+  /* Confetti Effect */
+  function launchConfetti() {
+    const confetti = document.getElementById("confetti");
+    confetti.innerHTML = "";
+    for (let i = 0; i < 90; i++) {
+      const piece = document.createElement("div");
+      piece.style.position = "absolute";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.top = "-10px";
+      piece.style.width = "8px";
+      piece.style.height = "14px";
+      piece.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+      piece.style.opacity = Math.random();
+      piece.style.transform = `rotate(${Math.random()*360}deg)`;
+      piece.style.animation = `fall ${3 + Math.random()*2}s linear forwards`;
+      confetti.appendChild(piece);
+    }
+    setTimeout(() => confetti.innerHTML = "", 6000);
+  }
+
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  /* Countdown Timer */
+  function startCountdown() {
+    const countdownEl = document.getElementById("countdown");
+    const nextBirthday = new Date(new Date().getFullYear() + 1, 1, 9); // Feb 9
+    function updateCountdown() {
+      const now = new Date();
+      const diff = nextBirthday - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      countdownEl.textContent = `Countdown to your next birthday: ${days} days 🎉`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  }
+
+  /* Save her message locally */
+  function saveMessage() {
+    const msg = document.getElementById("guestMessage").value.trim();
+    if (!msg) {
+      alert("Please write something first 💕");
+      return;
+    }
+    localStorage.setItem("goluMessage", msg);
+    alert("Your message is saved 💖");
+  }
+</script>
+
+</body>
+</html>
